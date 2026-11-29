@@ -1,8 +1,9 @@
 /**
  * Meta Pixel for sevenaii.com.
- * Pegar el Pixel ID aquí, o usar VITE_META_PIXEL_ID en .env / Vercel.
+ * Set the Pixel ID here, or use VITE_META_PIXEL_ID in .env / Vercel.
  */
 const HARDCODED_PIXEL_ID = '1419410637059642';
+const GA_MEASUREMENT_ID = 'G-KR40S8LBM2';
 const HARDCODED_DOMAIN_VERIFY = '';
 
 const viteEnv = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
@@ -20,43 +21,67 @@ const DOMAIN_VERIFY = String(
     ''
 ).trim();
 
-const CONSENT_KEY = 'sevenai_ads_consent';
+const CONSENT_KEY = 'sevenai_tracking_consent_v2';
+const OLD_CONSENT_KEY = 'sevenai_ads_consent';
 const CONTACT_SESSION_KEY = 'sevenai_meta_contact_fired';
 
 let pixelReady = false;
+let analyticsReady = false;
 let listenersBound = false;
-
-function looksSpain() {
-  try {
-    if (window.SEVENAI_MARKET === 'es') return true;
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz === 'Europe/Madrid' || tz === 'Atlantic/Canary' || tz === 'Africa/Ceuta') return true;
-    const langs = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
-    return langs.includes('es-es');
-  } catch {
-    return false;
-  }
-}
-
-function isLocalhost() {
-  const host = location.hostname;
-  return host === 'localhost' || host === '127.0.0.1' || host === '::1';
-}
 
 function getConsent() {
   try {
-    return localStorage.getItem(CONSENT_KEY);
+    const saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+    if (saved && typeof saved.analytics === 'boolean' && typeof saved.ads === 'boolean') return saved;
   } catch {
-    return null;
+    /* ignore */
   }
+  return null;
 }
 
 function setConsent(value) {
   try {
-    localStorage.setItem(CONSENT_KEY, value);
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(value));
+    localStorage.removeItem(OLD_CONSENT_KEY);
   } catch {
     /* ignore */
   }
+}
+
+function enableAnalytics() {
+  if (!GA_MEASUREMENT_ID || analyticsReady) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  window.gtag('consent', 'update', { analytics_storage: 'granted' });
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(script);
+  analyticsReady = true;
+}
+
+function applyConsent(consent) {
+  if (consent.analytics) enableAnalytics();
+  if (consent.ads) enablePixel();
+}
+
+function savePreferences(consent, banner) {
+  const previous = getConsent();
+  setConsent(consent);
+  banner.remove();
+  if (previous && ((previous.analytics && !consent.analytics) || (previous.ads && !consent.ads))) {
+    location.reload();
+    return;
+  }
+  applyConsent(consent);
 }
 
 function sprintValue() {
@@ -192,6 +217,10 @@ function injectBannerStyles() {
     }
     #sevenai-cookie-accept { background: #9333ea; color: #fff; }
     #sevenai-cookie-reject { background: #fff; color: #111; }
+    #sevenai-cookie-save { background: #292929; color: #fff; border: 1px solid #777 !important; }
+    #sevenai-cookie-options { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; }
+    #sevenai-cookie-options label { color: #fff; font-size: 13px; cursor: pointer; }
+    #sevenai-cookie-options input { margin-right: 6px; accent-color: #9333ea; }
   `;
   document.head.appendChild(style);
 }
@@ -202,26 +231,36 @@ function showConsentBanner() {
   const banner = document.createElement('div');
   banner.id = 'sevenai-cookie-banner';
   banner.setAttribute('role', 'dialog');
-  banner.setAttribute('aria-label', 'Cookies de publicidad');
-  banner.innerHTML = `<p>Usamos cookies de publicidad para conocer cómo se utiliza nuestra web y medir la eficacia de nuestros anuncios. Puedes aceptarlas o rechazarlas y seguir navegando. Más información en la <a href="/cookies">Política de cookies</a>.</p>
+  banner.setAttribute('aria-label', 'Cookie preferences');
+  const consent = getConsent();
+  banner.innerHTML = `<p>We use Google Analytics to measure visits and the Meta pixel to measure ads. Choose what to allow; you can keep browsing if you reject both. Learn more in our <a href="/cookies">Cookie Policy</a>.</p>
+       <div id="sevenai-cookie-options">
+         <label><input type="checkbox" id="sevenai-cookie-analytics" ${consent?.analytics ? 'checked' : ''}> Analytics</label>
+         <label><input type="checkbox" id="sevenai-cookie-ads" ${consent?.ads ? 'checked' : ''}> Advertising</label>
+       </div>
        <div id="sevenai-cookie-actions">
-         <button type="button" id="sevenai-cookie-accept">Aceptar</button>
-         <button type="button" id="sevenai-cookie-reject">Rechazar</button>
+         <button type="button" id="sevenai-cookie-accept">Accept all</button>
+         <button type="button" id="sevenai-cookie-save">Save preferences</button>
+         <button type="button" id="sevenai-cookie-reject">Reject all</button>
        </div>`;
   document.body.appendChild(banner);
   document.getElementById('sevenai-cookie-accept').addEventListener('click', () => {
-    setConsent('granted');
-    banner.remove();
-    enablePixel();
+    savePreferences({ analytics: true, ads: true }, banner);
+  });
+  document.getElementById('sevenai-cookie-save').addEventListener('click', () => {
+    savePreferences({
+      analytics: document.getElementById('sevenai-cookie-analytics').checked,
+      ads: document.getElementById('sevenai-cookie-ads').checked,
+    }, banner);
   });
   document.getElementById('sevenai-cookie-reject').addEventListener('click', () => {
-    setConsent('denied');
-    banner.remove();
+    savePreferences({ analytics: false, ads: false }, banner);
   });
 }
 
 function boot() {
   injectDomainVerify();
+  window.sevenaiOpenConsentPreferences = showConsentBanner;
   window.sevenaiTrack = function (event, params, userData) {
     if (!pixelReady) return;
     track(event, params, userData);
@@ -233,22 +272,10 @@ function boot() {
     window.sevenaiTrack('Schedule', sprintValue(), userData || {});
   };
 
-  if (!PIXEL_ID) {
-    if (isLocalhost()) {
-      console.warn('[sevenai] Meta Pixel ID missing. Set VITE_META_PIXEL_ID in .env');
-    }
-    return;
-  }
-
   const consent = getConsent();
-  if (consent === 'granted' || isLocalhost()) {
-    if (isLocalhost() && consent !== 'denied') enablePixel();
-    else if (consent === 'granted') enablePixel();
-  }
-
-  if (consent === 'denied') return;
-
-  if (consent !== 'granted' && !isLocalhost()) {
+  if (consent) {
+    applyConsent(consent);
+  } else {
     if (document.body) showConsentBanner();
     else document.addEventListener('DOMContentLoaded', showConsentBanner);
   }

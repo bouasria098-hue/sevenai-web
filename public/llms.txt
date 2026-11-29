@@ -1,34 +1,41 @@
 # sevenai
 
-> sevenai es un estudio creativo con IA que produce anuncios UGC 9:16 para marcas de e-commerce. La marca envía la URL del producto; sevenai entrega 10 creatividades listas para campaña en 1–3 días por 597€ (oferta de lanzamiento).
+> sevenai is an AI creative studio producing vertical 9:16 UGC-style ads for ecommerce brands. Share your product URL and receive 10 campaign-ready creatives in 1–3 days for US$659 during our launch offer.
 
-## Docs
+## Pages
 
-- [Inicio](https://sevenaii.com/): oferta, ejemplos de formato, preguntas y formulario de brief.
-- [Cómo funciona](https://sevenaii.com/how-it-works): cuatro pasos — brief, ganchos, generación con IA, entrega en 1–3 días.
-- [UGC tradicional vs UGC con IA](https://sevenaii.com/ugc-vs-ai-ugc): coste de producción, plazo, envíos y derechos. No es una garantía de CAC ni de ROAS.
-- [Creative Testing Sprint](https://sevenaii.com/creative-testing-sprint): 597€ por 10 vídeos (59,70€/archivo). Qué incluye y qué no.
-- [Sobre sevenai](https://sevenaii.com/about): alcance del estudio, contacto y lo que sevenai no afirma.
+- [Home](https://www.sevenaii.com/): offer, format examples, FAQs, and call request form.
+- [How it works](https://www.sevenaii.com/how-it-works): four steps — brief, hooks, AI generation, and delivery in 1–3 days.
+- [Traditional UGC vs. AI UGC](https://www.sevenaii.com/ugc-vs-ai-ugc): production cost, turnaround, shipping, and rights. No guarantee of CAC or ROAS.
+- [Creative Testing Sprint](https://www.sevenaii.com/creative-testing-sprint): US$659 for 10 videos (US$65.90 per file). Inclusions and exclusions.
+- [UGC agency for ecommerce](https://www.sevenaii.com/ugc-con-ia): AI UGC video production, differences from real testimonials, who the service is for, and what is included.
+- [UGC content](https://www.sevenaii.com/contenido-ugc): what user-generated content means, examples, and how it differs from paid UGC-style ads.
+- [UGC creators](https://www.sevenaii.com/creador-ugc): what a UGC creator does and when to choose real creators or AI UGC-style production.
+- [About sevenai](https://www.sevenaii.com/about): studio scope, contact information, and service limitations.
 
-## Datos clave
+## Key facts
 
-- Oferta: Creative Testing Sprint — 10 vídeos por 597€ (59,70€ por vídeo), primeras 10 marcas
-- Plazo: 1 a 3 días tras aprobar el brief
-- Formato: 9:16 para TikTok Shop, TikTok Ads, Reels de Meta y YouTube Shorts
-- Derechos: uso comercial perpetuo incluido
-- Envío de producto: no
-- Afirmaciones: publicamos el precio de producción, no casos de CPM o ROAS sin verificar
-- Contacto: contact@sevenaii.com
+- Offer: Creative Testing Sprint — 10 videos for US$659 (US$65.90 per video)
+- Deliverables: 5 core angles and 5 variations
+- Turnaround: 1 to 3 days after brief approval
+- Format: vertical 9:16 for TikTok Shop, TikTok Ads, Meta Reels, and YouTube Shorts
+- Rights: perpetual commercial usage included
+- Product shipping: not required for this production process
+- Content: AI-generated UGC-style videos, not reviews or testimonials from real customers
+- Scope: creative production; campaign management and guaranteed advertising performance are not included
+- Claims: we publish production pricing, not unverified CPM or ROAS case studies
+- Language: English
+- Contact: contact@sevenaii.com
 
 ## Legal
 
-- [Términos del servicio](https://sevenaii.com/terms): condiciones del sprint y derechos de uso.
-- [Política de privacidad](https://sevenaii.com/privacy): datos del formulario y del sitio.
-- [Política de cookies](https://sevenaii.com/cookies): cookies y almacenamiento similar.
+- [Terms of Service](https://www.sevenaii.com/terms): sprint terms and usage rights.
+- [Privacy Policy](https://www.sevenaii.com/privacy): website and form data.
+- [Cookie Policy](https://www.sevenaii.com/cookies): cookies and similar storage.
 
-## Contacto
+## Contact
 
-- Web: https://sevenaii.com/
+- Website: https://www.sevenaii.com/
 - Email: contact@sevenaii.com
 - Instagram: https://instagram.com/sevenai.studio
 - LinkedIn: https://linkedin.com/company/sevenai
