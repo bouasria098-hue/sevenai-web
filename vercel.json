@@ -14,5 +14,47 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/ugc-con-ia",
+      "destination": "/ai-ugc-agency",
+      "permanent": true
+    },
+    {
+      "source": "/contenido-ugc",
+      "destination": "/what-is-ugc",
+      "permanent": true
+    },
+    {
+      "source": "/creador-ugc",
+      "destination": "/ugc-creators",
+      "permanent": true
+    },
+    {
+      "source": "/creative-testing-sprint",
+      "destination": "/ugc-pricing",
+      "permanent": true
+    },
+    {
+      "source": "/ugc-vs-ai-ugc",
+      "destination": "/ai-ugc-vs-traditional-ugc",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    }
   ]
 }
