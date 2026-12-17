@@ -86,8 +86,8 @@ function savePreferences(consent, banner) {
 
 function sprintValue() {
   return {
-    value: 597,
-    currency: 'EUR',
+    value: 659,
+    currency: 'USD',
     content_name: 'Creative Testing Sprint',
     content_category: 'AI UGC ads',
   };
