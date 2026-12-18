@@ -1,41 +1,13 @@
 # sevenai
 
-> sevenai is an AI creative studio producing vertical 9:16 UGC-style ads for ecommerce brands. Share your product URL and receive 10 campaign-ready creatives in 1–3 days for US$659 during our launch offer.
+> Managed AI video production for ecommerce and DTC brands.
 
-## Pages
-
-- [Home](https://www.sevenaii.com/): offer, format examples, FAQs, and call request form.
-- [How it works](https://www.sevenaii.com/how-it-works): four steps — brief, hooks, AI generation, and delivery in 1–3 days.
-- [Traditional UGC vs. AI UGC](https://www.sevenaii.com/ugc-vs-ai-ugc): production cost, turnaround, shipping, and rights. No guarantee of CAC or ROAS.
-- [Creative Testing Sprint](https://www.sevenaii.com/creative-testing-sprint): US$659 for 10 videos (US$65.90 per file). Inclusions and exclusions.
-- [UGC agency for ecommerce](https://www.sevenaii.com/ugc-con-ia): AI UGC video production, differences from real testimonials, who the service is for, and what is included.
-- [UGC content](https://www.sevenaii.com/contenido-ugc): what user-generated content means, examples, and how it differs from paid UGC-style ads.
-- [UGC creators](https://www.sevenaii.com/creador-ugc): what a UGC creator does and when to choose real creators or AI UGC-style production.
-- [About sevenai](https://www.sevenaii.com/about): studio scope, contact information, and service limitations.
-
-## Key facts
-
-- Offer: Creative Testing Sprint — 10 videos for US$659 (US$65.90 per video)
-- Deliverables: 5 core angles and 5 variations
-- Turnaround: 1 to 3 days after brief approval
-- Format: vertical 9:16 for TikTok Shop, TikTok Ads, Meta Reels, and YouTube Shorts
-- Rights: perpetual commercial usage included
-- Product shipping: not required for this production process
-- Content: AI-generated UGC-style videos, not reviews or testimonials from real customers
-- Scope: creative production; campaign management and guaranteed advertising performance are not included
-- Claims: we publish production pricing, not unverified CPM or ROAS case studies
-- Language: English
-- Contact: contact@sevenaii.com
-
-## Legal
-
-- [Terms of Service](https://www.sevenaii.com/terms): sprint terms and usage rights.
-- [Privacy Policy](https://www.sevenaii.com/privacy): website and form data.
-- [Cookie Policy](https://www.sevenaii.com/cookies): cookies and similar storage.
+## Services
+- [AI UGC agency](https://www.sevenaii.com/ai-ugc-agency): UGC-style AI video ads.
+- [Video production services](https://www.sevenaii.com/video-production-services): product and promotional video creatives.
+- [Pricing](https://www.sevenaii.com/ugc-pricing): US$659 for 10 videos, five main angles and five variations. Delivery in 1–3 days after brief approval. 15% complete-brief discount: US$507.45. No subscription.
+- [Examples](https://www.sevenaii.com/ugc-ad-examples): AI-generated creative samples, not real customer testimonials or performance evidence.
+- [UGC and AIGC](https://www.sevenaii.com/what-is-ugc#aigc): format definitions for brands.
 
 ## Contact
-
-- Website: https://www.sevenaii.com/
-- Email: contact@sevenaii.com
-- Instagram: https://instagram.com/sevenai.studio
-- LinkedIn: https://linkedin.com/company/sevenai
+contact@sevenaii.com. Request a call on the homepage. Times shown use Europe/Madrid. Prices are in US dollars. Production does not include campaign management or guarantee advertising results.
